@@ -1,0 +1,298 @@
+/* ============================================
+   DEVSPACE — theme.css
+   Barbie (default) + Batman (dark) themes
+   ============================================ */
+
+/* ── BARBIE THEME (default) ── */
+:root {
+  --accent1:        #FFB899;
+  --accent1-light:  #FFD6C0;
+  --accent1-pale:   #FFF0E8;
+  --accent2:        #F7A8C4;
+  --accent2-light:  #FDDDE9;
+  --accent2-pale:   #FFF4F8;
+  --accent3:        #A8D4E6;
+  --accent3-light:  #D0EAF5;
+  --accent3-pale:   #EEF7FC;
+
+  --bg:             #FFFAF6;
+  --surface:        #FFFFFF;
+  --surface2:       #FFF4F8;
+  --surface3:       #FFF8F3;
+
+  --text-dark:      #3D2C2C;
+  --text-mid:       #7A5C5C;
+  --text-soft:      #B08A8A;
+
+  --nav-bg:         rgba(255,250,246,0.85);
+  --nav-border:     rgba(247,168,196,0.18);
+
+  --shadow:         0 4px 24px rgba(180,120,100,0.10);
+  --shadow-hover:   0 12px 40px rgba(180,120,100,0.16);
+
+  --logo-grad:      linear-gradient(135deg, #FFB899 0%, #F7A8C4 60%, #A8D4E6 100%);
+  --title-grad:     linear-gradient(135deg, #E8845A 0%, #E8799C 45%, #6DB8D4 100%);
+  --btn-grad:       linear-gradient(135deg, #FFB899, #F7A8C4);
+  --btn-alt-grad:   linear-gradient(135deg, #F7A8C4, #FFB899);
+  --stat-grad:      linear-gradient(135deg, #FFB899, #F7A8C4);
+
+  --card-todo-bg:   linear-gradient(135deg, #FFF0E8, #FFE5D5);
+  --card-todo-border: rgba(255,184,153,0.3);
+  --card-exam-bg:   linear-gradient(135deg, #FFF4F8, #FFE6F0);
+  --card-exam-border: rgba(247,168,196,0.3);
+  --card-pomo-bg:   linear-gradient(135deg, #EEF7FC, #DDF0F9);
+  --card-pomo-border: rgba(168,212,230,0.3);
+
+  --tag-todo-bg:    rgba(255,184,153,0.35);
+  --tag-todo-col:   #B05A30;
+  --tag-exam-bg:    rgba(247,168,196,0.35);
+  --tag-exam-col:   #A03060;
+  --tag-pomo-bg:    rgba(168,212,230,0.35);
+  --tag-pomo-col:   #2A7A9A;
+
+  --indicator-bg:   #FDDDE9;
+  --indicator-col:  #B08A8A;
+
+  --mood-card-bg:   linear-gradient(135deg, #FFF8F3 0%, #FFF0F5 50%, #F0F8FF 100%);
+  --mood-btn-bg:    #FFFFFF;
+  --mood-border-active: #F7A8C4;
+  --mood-active-bg: #FFF4F8;
+
+  --footer-bg:      linear-gradient(135deg, #FFF0E8, #FFF0F5);
+  --footer-border:  rgba(247,168,196,0.2);
+
+  --input-bg:       #FFF0E8;
+  --input-border:   rgba(255,184,153,0.3);
+  --input-focus:    #FFB899;
+
+  --prio-high-bg:   rgba(255,150,100,0.12);
+  --prio-high-col:  #C0561A;
+  --prio-high-border: rgba(255,150,100,0.25);
+  --prio-mid-bg:    rgba(247,168,196,0.15);
+  --prio-mid-col:   #A03060;
+  --prio-mid-border: rgba(247,168,196,0.3);
+  --prio-low-bg:    rgba(168,212,230,0.15);
+  --prio-low-col:   #2A7A9A;
+  --prio-low-border: rgba(168,212,230,0.3);
+
+  --prio-high-sel:  rgba(255,150,100,0.3);
+  --prio-high-sel-border: #E07040;
+  --prio-mid-sel:   rgba(247,168,196,0.35);
+  --prio-mid-sel-border: #F7A8C4;
+  --prio-low-sel:   rgba(168,212,230,0.35);
+  --prio-low-sel-border: #A8D4E6;
+
+  --ring-grad-a:    #A8D4E6;
+  --ring-grad-b:    #F7A8C4;
+  --ring-bg:        rgba(168,212,230,0.15);
+  --guide-stroke:   rgba(168,212,230,0.25);
+
+  --cal-header-bg:  rgba(247,168,196,0.7);
+  --cal-today-bg:   linear-gradient(135deg, #FFB899, #F7A8C4);
+  --cal-hover:      #FFF4F8;
+  --cal-nav-bg:     #FFF4F8;
+  --cal-nav-border: rgba(247,168,196,0.3);
+  --cal-dot:        #F7A8C4;
+  --cal-dot-exam:   #FFB899;
+
+  --hero-orb1:      #FFD6C0;
+  --hero-orb2:      #FDDDE9;
+  --hero-orb3:      #D0EAF5;
+
+  --scroll-arrow:   #F7A8C4;
+
+  --theme-toggle-bg:       #FDDDE9;
+  --theme-toggle-border:   rgba(247,168,196,0.4);
+  --theme-toggle-col:      #A03060;
+
+  --footer-cta-grad: linear-gradient(135deg, #FFB899, #F7A8C4);
+
+  --task-border:    rgba(255,184,153,0.2);
+  --task-check-border: #FFD6C0;
+  --task-check-hover-bg: #FFF0E8;
+  --task-check-hover-border: #FFB899;
+  --task-check-done: linear-gradient(135deg, #FFB899, #F7A8C4);
+
+  --section-title-col: #B08A8A;
+
+  --ev-exam-border:  #FFB899;
+  --ev-assign-border:#F7A8C4;
+  --ev-quiz-border:  #A8D4E6;
+  --ev-proj-border:  #C4A8E6;
+
+  --ev-exam-tag-bg:  rgba(255,184,153,0.25);
+  --ev-exam-tag-col: #B05A30;
+  --ev-assign-tag-bg:rgba(247,168,196,0.25);
+  --ev-assign-tag-col:#A03060;
+  --ev-quiz-tag-bg:  rgba(168,212,230,0.25);
+  --ev-quiz-tag-col: #2A7A9A;
+  --ev-proj-tag-bg:  rgba(196,168,230,0.25);
+  --ev-proj-tag-col: #6A4A9A;
+
+  --quote-big-col:  rgba(247,168,196,0.15);
+  --stat-card-bg:   linear-gradient(135deg, #EEF7FC, #FFF4F8);
+  --stat-card-border:rgba(168,212,230,0.2);
+  --stat-grad2:     linear-gradient(135deg, #A8D4E6, #F7A8C4);
+
+  --pomo-tip-border: rgba(255,184,153,0.2);
+  --mode-btn-border: rgba(168,212,230,0.3);
+  --mode-btn-active-bg: #D0EAF5;
+  --mode-btn-active-border: #A8D4E6;
+  --session-dot-bg:  rgba(168,212,230,0.25);
+  --session-dot-border: rgba(168,212,230,0.4);
+  --session-dot-done: #A8D4E6;
+  --session-dot-done-border: #5AAEC8;
+  --ctrl-start-bg:   linear-gradient(135deg, #A8D4E6, #5AAEC8);
+  --ctrl-start-shadow: rgba(168,212,230,0.5);
+  --ctrl-pause-bg:   #D0EAF5;
+  --ctrl-pause-border: rgba(168,212,230,0.4);
+  --ctrl-stop-bg:    #FFF4F8;
+  --ctrl-stop-border: rgba(247,168,196,0.3);
+}
+
+/* ── BATMAN THEME ── */
+[data-theme="batman"] {
+  --accent1:        #D4AF37;
+  --accent1-light:  #E8CC6A;
+  --accent1-pale:   #1C1800;
+  --accent2:        #C9A227;
+  --accent2-light:  #D4B84A;
+  --accent2-pale:   #0F0C00;
+  --accent3:        #6A6A9A;
+  --accent3-light:  #8A8AB8;
+  --accent3-pale:   #0D0D1C;
+
+  --bg:             #080810;
+  --surface:        #10101C;
+  --surface2:       #16162A;
+  --surface3:       #12121E;
+
+  --text-dark:      #EEE8C8;
+  --text-mid:       #A89858;
+  --text-soft:      #605040;
+
+  --nav-bg:         rgba(8,8,16,0.92);
+  --nav-border:     rgba(212,175,55,0.15);
+
+  --shadow:         0 4px 28px rgba(0,0,0,0.6);
+  --shadow-hover:   0 12px 44px rgba(212,175,55,0.12);
+
+  --logo-grad:      linear-gradient(135deg, #D4AF37 0%, #F0D878 50%, #D4AF37 100%);
+  --title-grad:     linear-gradient(135deg, #D4AF37 0%, #F0D060 50%, #C8A030 100%);
+  --btn-grad:       linear-gradient(135deg, #D4AF37, #A07820);
+  --btn-alt-grad:   linear-gradient(135deg, #A07820, #D4AF37);
+  --stat-grad:      linear-gradient(135deg, #D4AF37, #C9A227);
+
+  --card-todo-bg:   linear-gradient(135deg, #12100A, #1C180A);
+  --card-todo-border: rgba(212,175,55,0.2);
+  --card-exam-bg:   linear-gradient(135deg, #10101C, #18182C);
+  --card-exam-border: rgba(106,106,154,0.3);
+  --card-pomo-bg:   linear-gradient(135deg, #0D0D1A, #141428);
+  --card-pomo-border: rgba(106,106,154,0.25);
+
+  --tag-todo-bg:    rgba(212,175,55,0.15);
+  --tag-todo-col:   #D4AF37;
+  --tag-exam-bg:    rgba(106,106,154,0.2);
+  --tag-exam-col:   #9A9AC8;
+  --tag-pomo-bg:    rgba(106,106,154,0.15);
+  --tag-pomo-col:   #8A8AB8;
+
+  --indicator-bg:   rgba(212,175,55,0.1);
+  --indicator-col:  #806830;
+
+  --mood-card-bg:   linear-gradient(135deg, #10101C, #14141E, #0E0E18);
+  --mood-btn-bg:    #16162A;
+  --mood-border-active: #D4AF37;
+  --mood-active-bg: #1C1808;
+
+  --footer-bg:      linear-gradient(135deg, #0A0A12, #10101C);
+  --footer-border:  rgba(212,175,55,0.12);
+
+  --input-bg:       #16162A;
+  --input-border:   rgba(212,175,55,0.18);
+  --input-focus:    #D4AF37;
+
+  --prio-high-bg:   rgba(220,80,40,0.12);
+  --prio-high-col:  #E07848;
+  --prio-high-border: rgba(220,80,40,0.25);
+  --prio-mid-bg:    rgba(212,175,55,0.1);
+  --prio-mid-col:   #D4AF37;
+  --prio-mid-border: rgba(212,175,55,0.25);
+  --prio-low-bg:    rgba(106,106,154,0.12);
+  --prio-low-col:   #9A9AC8;
+  --prio-low-border: rgba(106,106,154,0.25);
+
+  --prio-high-sel:  rgba(220,80,40,0.25);
+  --prio-high-sel-border: #E07848;
+  --prio-mid-sel:   rgba(212,175,55,0.22);
+  --prio-mid-sel-border: #D4AF37;
+  --prio-low-sel:   rgba(106,106,154,0.25);
+  --prio-low-sel-border: #6A6A9A;
+
+  --ring-grad-a:    #D4AF37;
+  --ring-grad-b:    #6A6A9A;
+  --ring-bg:        rgba(212,175,55,0.06);
+  --guide-stroke:   rgba(212,175,55,0.15);
+
+  --cal-header-bg:  rgba(212,175,55,0.3);
+  --cal-today-bg:   linear-gradient(135deg, #D4AF37, #A07820);
+  --cal-hover:      #1C1808;
+  --cal-nav-bg:     #1C1808;
+  --cal-nav-border: rgba(212,175,55,0.2);
+  --cal-dot:        #D4AF37;
+  --cal-dot-exam:   #C9A227;
+
+  --hero-orb1:      #2A2000;
+  --hero-orb2:      #1A1A30;
+  --hero-orb3:      #1C1808;
+
+  --scroll-arrow:   #D4AF37;
+
+  --theme-toggle-bg:     rgba(212,175,55,0.1);
+  --theme-toggle-border: rgba(212,175,55,0.25);
+  --theme-toggle-col:    #D4AF37;
+
+  --footer-cta-grad: linear-gradient(135deg, #D4AF37, #C9A227);
+
+  --task-border:    rgba(212,175,55,0.12);
+  --task-check-border: rgba(212,175,55,0.3);
+  --task-check-hover-bg: #1C1808;
+  --task-check-hover-border: #D4AF37;
+  --task-check-done: linear-gradient(135deg, #D4AF37, #A07820);
+
+  --section-title-col: #605040;
+
+  --ev-exam-border:  #D4AF37;
+  --ev-assign-border:#6A6A9A;
+  --ev-quiz-border:  #8A8AB8;
+  --ev-proj-border:  #9A7AC8;
+
+  --ev-exam-tag-bg:  rgba(212,175,55,0.15);
+  --ev-exam-tag-col: #D4AF37;
+  --ev-assign-tag-bg:rgba(106,106,154,0.2);
+  --ev-assign-tag-col:#9A9AC8;
+  --ev-quiz-tag-bg:  rgba(138,138,184,0.15);
+  --ev-quiz-tag-col: #8A8AB8;
+  --ev-proj-tag-bg:  rgba(154,122,200,0.15);
+  --ev-proj-tag-col: #9A7AC8;
+
+  --quote-big-col:  rgba(212,175,55,0.08);
+  --stat-card-bg:   linear-gradient(135deg, #0E0E1C, #14141C);
+  --stat-card-border:rgba(212,175,55,0.1);
+  --stat-grad2:     linear-gradient(135deg, #D4AF37, #6A6A9A);
+
+  --pomo-tip-border: rgba(212,175,55,0.12);
+  --mode-btn-border: rgba(212,175,55,0.2);
+  --mode-btn-active-bg: rgba(212,175,55,0.1);
+  --mode-btn-active-border: #D4AF37;
+  --session-dot-bg:  rgba(212,175,55,0.08);
+  --session-dot-border: rgba(212,175,55,0.2);
+  --session-dot-done: #D4AF37;
+  --session-dot-done-border: #A07820;
+  --ctrl-start-bg:   linear-gradient(135deg, #D4AF37, #A07820);
+  --ctrl-start-shadow: rgba(212,175,55,0.3);
+  --ctrl-pause-bg:   rgba(212,175,55,0.1);
+  --ctrl-pause-border: rgba(212,175,55,0.25);
+  --ctrl-stop-bg:    rgba(106,106,154,0.1);
+  --ctrl-stop-border: rgba(106,106,154,0.25);
+}

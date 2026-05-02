@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Devspace — Pomodoro Timer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="theme.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script>(function(){ var t=localStorage.getItem('devspace_theme'); if(t==='batman') document.documentElement.setAttribute('data-theme','batman'); })();</script>
+</head>
+<body class="bg-glow bg-glow-pomo">
+
+  <nav>
+    <a href="index.html" class="nav-logo">devspace</a>
+    <div class="nav-right">
+      <span class="nav-indicator">Pomodoro</span>
+      <button class="theme-toggle-btn" id="themeToggleBtn">🦇 Batman</button>
+    </div>
+  </nav>
+
+  <div class="page-wrap wide">
+    <div class="page-header">
+      <h1 class="page-title">Pomodoro Timer</h1>
+      <p class="page-sub">Focus in cozy sprints with your tiny companion 🐾</p>
+    </div>
+
+    <div class="pomo-layout">
+
+      <!-- LEFT: Timer -->
+      <div class="timer-panel">
+
+        <div class="mode-selector">
+          <button class="mode-btn active" id="mode-25" onclick="setMode(25,5)">25 / 5 min</button>
+          <button class="mode-btn"        id="mode-50" onclick="setMode(50,10)">50 / 10 min</button>
+        </div>
+
+        <div class="timer-circle-wrap" id="timerWrap">
+          <!-- SVG gradient definition -->
+          <svg width="0" height="0" style="position:absolute">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="var(--ring-grad-a)"/>
+                <stop offset="100%" stop-color="var(--ring-grad-b)"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Guide dashed circle (pre-start) -->
+          <div class="guide-circle" id="guideCircle">
+            <svg width="300" height="300" viewBox="0 0 300 300">
+              <circle cx="150" cy="150" r="130" fill="none"
+                stroke="var(--guide-stroke)" stroke-width="3" stroke-dasharray="8 6"/>
+            </svg>
+          </div>
+
+          <!-- Progress ring -->
+          <svg class="progress-ring-svg" width="300" height="300" viewBox="0 0 300 300">
+            <circle class="progress-ring-bg" cx="150" cy="150" r="130" stroke-width="3"/>
+            <circle class="progress-ring-fill" id="progressRing"
+              cx="150" cy="150" r="130" stroke-width="3"
+              stroke-dasharray="816.81" stroke-dashoffset="0"/>
+          </svg>
+
+          <!-- Footstep trail -->
+          <svg class="footsteps-svg" id="footstepsSvg"
+            width="300" height="300" viewBox="0 0 300 300"></svg>
+
+          <!-- Time display -->
+          <div class="timer-display">
+            <div class="timer-time"  id="timerTime">25:00</div>
+            <div class="timer-phase" id="timerPhase">Ready</div>
+          </div>
+
+          <!-- Puppy (Shiba Inu) -->
+          <div class="puppy-wrap" id="puppyWrap">
+            <svg class="puppy-svg" id="puppySvg" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+              <!-- body -->
+              <ellipse cx="28" cy="36" rx="11" ry="9" fill="#F5C07A"/>
+              <!-- head -->
+              <circle cx="28" cy="22" r="10" fill="#F5C07A"/>
+              <!-- ears outer -->
+              <ellipse cx="21" cy="15" rx="4"   ry="5.5" fill="#E8A050" transform="rotate(-10 21 15)"/>
+              <ellipse cx="35" cy="15" rx="4"   ry="5.5" fill="#E8A050" transform="rotate(10 35 15)"/>
+              <!-- ears inner -->
+              <ellipse cx="21" cy="15" rx="2.5" ry="3.5" fill="#F5C07A" transform="rotate(-10 21 15)"/>
+              <ellipse cx="35" cy="15" rx="2.5" ry="3.5" fill="#F5C07A" transform="rotate(10 35 15)"/>
+              <!-- muzzle -->
+              <ellipse cx="28" cy="25" rx="5" ry="3.5" fill="#FDE8C0"/>
+              <!-- eyes -->
+              <circle cx="24.5" cy="21" r="1.8" fill="#3D2C2C"/>
+              <circle cx="31.5" cy="21" r="1.8" fill="#3D2C2C"/>
+              <circle cx="25"   cy="20.5" r="0.6" fill="white"/>
+              <circle cx="32"   cy="20.5" r="0.6" fill="white"/>
+              <!-- nose -->
+              <ellipse cx="28" cy="24.5" rx="1.5" ry="1" fill="#C0725A"/>
+              <!-- tail -->
+              <path d="M39 32 Q46 24 42 20 Q40 18 39 22"
+                stroke="#E8A050" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- legs (animated by script.js) -->
+              <line id="legFL" x1="22" y1="42" x2="20" y2="50" stroke="#E8A050" stroke-width="2.5" stroke-linecap="round"/>
+              <line id="legFR" x1="26" y1="43" x2="28" y2="51" stroke="#E8A050" stroke-width="2.5" stroke-linecap="round"/>
+              <line id="legBL" x1="30" y1="43" x2="28" y2="51" stroke="#E8A050" stroke-width="2.5" stroke-linecap="round"/>
+              <line id="legBR" x1="34" y1="42" x2="36" y2="50" stroke="#E8A050" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="timer-controls">
+          <button class="ctrl-btn ctrl-start" id="startBtn" onclick="startTimer()">▶ Start</button>
+          <button class="ctrl-btn ctrl-pause" id="pauseBtn" onclick="pauseTimer()" style="display:none">⏸ Pause</button>
+          <button class="ctrl-btn ctrl-stop"  id="stopBtn"  onclick="stopTimer()"  style="display:none">■</button>
+        </div>
+
+        <!-- Session dots -->
+        <div class="sessions-row">
+          <div class="sessions-dots"  id="sessionsDots"></div>
+          <div class="sessions-label" id="sessionsLabel">0 sessions today</div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Quote + Stats -->
+      <div class="quote-panel">
+
+        <div class="quote-card">
+          <div class="quote-text"   id="quoteText">Loading your daily inspiration...</div>
+          <div class="quote-author" id="quoteAuthor"></div>
+        </div>
+
+        <div class="session-stats-card">
+          <div><div class="sstat-num" id="statSessions">0</div><div class="sstat-label">Sessions</div></div>
+          <div><div class="sstat-num" id="statFocus">0</div><div class="sstat-label">Focus Min</div></div>
+          <div><div class="sstat-num" id="statBreaks">0</div><div class="sstat-label">Breaks</div></div>
+        </div>
+
+        <div class="pomo-tip">
+          <strong>🐾 How it works:</strong> Start the timer and watch your puppy walk around the circle,
+          leaving paw prints as you focus. After each session he'll wag his tail. You've got this!
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

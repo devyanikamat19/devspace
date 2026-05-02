@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Devspace — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="theme.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script>(function(){ var t=localStorage.getItem('devspace_theme'); if(t==='batman') document.documentElement.setAttribute('data-theme','batman'); })();</script>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">devspace</span>
+    <div class="nav-right">
+      <button class="theme-toggle-btn" id="themeToggleBtn">🦇 Batman</button>
+    </div>
+  </nav>
+
+  <div class="auth-bg">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+    <div class="auth-orb auth-orb-3"></div>
+  </div>
+
+  <div class="auth-outer">
+    <div class="auth-card">
+
+      <div class="auth-brand">
+        <div class="auth-logo">devspace</div>
+        <div class="auth-motto">declutter your mind · own your space</div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login"  onclick="showTab('login')">Sign in</button>
+        <button class="auth-tab"        id="tab-signup" onclick="showTab('signup')">Create account</button>
+      </div>
+
+      <div class="auth-error" id="auth-error"></div>
+
+      <!-- LOGIN -->
+      <div id="form-login">
+        <div class="auth-field">
+          <label class="auth-label">Email</label>
+          <input class="auth-input" type="email" id="login-email" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+        <div class="auth-field">
+          <label class="auth-label">Password</label>
+          <input class="auth-input" type="password" id="login-password" placeholder="Your password" autocomplete="current-password"/>
+        </div>
+        <button class="auth-submit" id="login-btn" onclick="handleLogin()">Sign in →</button>
+        <p class="auth-switch">No account? <button class="auth-switch-btn" onclick="showTab('signup')">Create one</button></p>
+      </div>
+
+      <!-- SIGNUP -->
+      <div id="form-signup" class="ds-hidden">
+        <div class="auth-field">
+          <label class="auth-label">Name</label>
+          <input class="auth-input" type="text" id="signup-name" placeholder="What should we call you?" autocomplete="name"/>
+        </div>
+        <div class="auth-field">
+          <label class="auth-label">Email</label>
+          <input class="auth-input" type="email" id="signup-email" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+        <div class="auth-field">
+          <label class="auth-label">Password</label>
+          <input class="auth-input" type="password" id="signup-password" placeholder="At least 8 characters" autocomplete="new-password"/>
+        </div>
+        <button class="auth-submit" id="signup-btn" onclick="handleSignup()">Create account →</button>
+        <p class="auth-switch">Already have an account? <button class="auth-switch-btn" onclick="showTab('login')">Sign in</button></p>
+      </div>
+
+      <div class="auth-note">🔒 Your data lives in your browser — no servers, no tracking.</div>
+    </div>
+
+    <div class="auth-chips">
+      <span class="auth-chip">✓ To-do List</span>
+      <span class="auth-chip">📅 Exam Tracker</span>
+      <span class="auth-chip">🍊 Pomodoro</span>
+      <span class="auth-chip">🌸 Mood check-in</span>
+    </div>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

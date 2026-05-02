@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Devspace — Declutter your mind.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="theme.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Prevent flash of wrong theme before CSS loads -->
+  <script>(function(){ var t=localStorage.getItem('devspace_theme'); if(t==='batman') document.documentElement.setAttribute('data-theme','batman'); })();</script>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">devspace</a>
+    <div class="nav-right">
+      <span class="nav-indicator">Home</span>
+      <button class="theme-toggle-btn" id="themeToggleBtn">🦇 Batman</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">devspace</h1>
+      <p class="hero-tagline">declutter your mind <span></span> own your space</p>
+      <div class="scroll-hint">
+        <span>explore</span>
+        <div class="arrow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <section class="cards-section">
+    <p class="section-label">your tools</p>
+
+    <a href="todo.html" class="card card-todo">
+      <div class="card-left">
+        <span class="card-tag">✓ To-do List</span>
+        <div class="card-title">Get things done, gently.</div>
+        <div class="card-preview">Your tasks, prioritised and peaceful.</div>
+        <div class="card-full">A mindful to-do list that celebrates your progress. Track tasks by priority, earn little hearts every 3 tasks completed, and stay motivated without the overwhelm. Simple, beautiful, yours.</div>
+      </div>
+      <div class="card-illus">
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+          <rect width="90" height="90" rx="18" fill="var(--accent1-pale)"/>
+          <rect x="20" y="28" width="35" height="5" rx="2.5" fill="var(--accent1)" opacity="0.7"/>
+          <rect x="20" y="40" width="28" height="5" rx="2.5" fill="var(--accent1)" opacity="0.5"/>
+          <rect x="20" y="52" width="32" height="5" rx="2.5" fill="var(--accent1)" opacity="0.4"/>
+          <circle cx="14" cy="30.5" r="4" fill="var(--accent1)"/>
+          <path d="M12 30.5L13.5 32L16.5 29" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="14" cy="42.5" r="4" fill="var(--accent1)" opacity="0.5"/>
+          <circle cx="14" cy="54.5" r="4" fill="var(--accent1)" opacity="0.4"/>
+          <path d="M60 55 Q65 48 72 54 Q65 65 60 55Z" fill="var(--accent2)" opacity="0.8"/>
+        </svg>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="tracker.html" class="card card-exam">
+      <div class="card-left">
+        <span class="card-tag">📅 Exam &amp; Assignment Tracker</span>
+        <div class="card-title">Stay ahead of every deadline.</div>
+        <div class="card-preview">Your academic calendar, prettified.</div>
+        <div class="card-full">Never miss a deadline again. A beautiful calendar view that maps your exams and assignments with priority tags, so you always know what's coming and can plan with ease.</div>
+      </div>
+      <div class="card-illus">
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+          <rect width="90" height="90" rx="18" fill="var(--accent2-pale)"/>
+          <rect x="15" y="22" width="60" height="50" rx="8" fill="var(--surface)" opacity="0.4"/>
+          <rect x="15" y="22" width="60" height="14" rx="8" fill="var(--accent2)" opacity="0.5"/>
+          <rect x="24" y="45" width="8" height="8" rx="2" fill="var(--accent2)" opacity="0.6"/>
+          <rect x="38" y="45" width="8" height="8" rx="2" fill="var(--accent1)" opacity="0.6"/>
+          <rect x="52" y="45" width="8" height="8" rx="2" fill="var(--accent3)" opacity="0.6"/>
+          <rect x="24" y="58" width="8" height="8" rx="2" fill="var(--accent1)" opacity="0.4"/>
+          <rect x="38" y="58" width="8" height="8" rx="2" fill="var(--accent2)" opacity="0.8"/>
+          <rect x="52" y="58" width="8" height="8" rx="2" fill="var(--accent2)" opacity="0.3"/>
+        </svg>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a href="pomodoro.html" class="card card-pomo">
+      <div class="card-left">
+        <span class="card-tag">🍊 Pomodoro Timer</span>
+        <div class="card-title">Work in cozy sprints.</div>
+        <div class="card-preview">Focus with a little puppy by your side.</div>
+        <div class="card-full">A Pomodoro timer with soul — watch a tiny pup walk as your focus circle fills. Choose 25/5 or 50/10 sessions. A fresh daily quote keeps you inspired.</div>
+      </div>
+      <div class="card-illus">
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+          <rect width="90" height="90" rx="18" fill="var(--accent3-pale)"/>
+          <circle cx="45" cy="45" r="24" stroke="var(--accent3)" stroke-width="3" fill="none" opacity="0.5"/>
+          <path d="M45 21 A24 24 0 0 1 69 45" stroke="var(--accent3-light)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <ellipse cx="45" cy="43" rx="7" ry="5" fill="#F5C9A0"/>
+          <circle cx="45" cy="37" r="4" fill="#F5C9A0"/>
+          <ellipse cx="42.5" cy="35.5" rx="2" ry="3" fill="#E8A87C" transform="rotate(-15 42.5 35.5)"/>
+          <ellipse cx="47.5" cy="35.5" rx="2" ry="3" fill="#E8A87C" transform="rotate(15 47.5 35.5)"/>
+          <circle cx="44" cy="37.5" r="0.8" fill="#7A4A2A"/>
+          <circle cx="46" cy="37.5" r="0.8" fill="#7A4A2A"/>
+        </svg>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+  </section>
+
+  <!-- MOOD TRACKER -->
+  <section class="mood-section">
+    <p class="section-label">daily mood</p>
+    <div class="mood-card">
+      <div class="mood-title">How are you feeling today? 🌸</div>
+      <div class="mood-subtitle">Check in with yourself — it only takes a second.</div>
+      <div class="mood-options">
+        <button class="mood-btn" data-mood="Joyful"    onclick="setMood(this)"><div class="mood-dot mood-dot-1"></div><span class="mood-label">Joyful</span></button>
+        <button class="mood-btn" data-mood="Motivated" onclick="setMood(this)"><div class="mood-dot mood-dot-2"></div><span class="mood-label">Motivated</span></button>
+        <button class="mood-btn" data-mood="Calm"      onclick="setMood(this)"><div class="mood-dot mood-dot-3"></div><span class="mood-label">Calm</span></button>
+        <button class="mood-btn" data-mood="Tender"    onclick="setMood(this)"><div class="mood-dot mood-dot-4"></div><span class="mood-label">Tender</span></button>
+        <button class="mood-btn" data-mood="Dreamy"    onclick="setMood(this)"><div class="mood-dot mood-dot-5"></div><span class="mood-label">Dreamy</span></button>
+        <button class="mood-btn" data-mood="Blah"      onclick="setMood(this)"><div class="mood-dot mood-dot-6"></div><span class="mood-label">Blah</span></button>
+      </div>
+      <br/>
+      <div class="mood-saved" id="moodSaved"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">devspace</div>
+    <div class="footer-cta">Feel like you want <span>more?</span></div>
+    <div class="footer-sub">Let us know — we'd love to hear from you 🌸</div>
+    <div class="footer-contacts">
+      <a href="mailto:devskamat19@gmail.com" class="footer-contact-item"><span>✉️</span> devskamat19@gmail.com</a>
+      <a href="#" class="footer-contact-item"><span>🐦</span> @bu.iltbyher</a>
+      <a href="#" class="footer-contact-item"><span>💌</span> thank you!</a>
+    </div>
+    <div class="footer-bottom">made with love &amp; a little magic · devspace © 2025</div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

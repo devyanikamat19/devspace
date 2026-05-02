@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Devspace — Exam &amp; Assignment Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="theme.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script>(function(){ var t=localStorage.getItem('devspace_theme'); if(t==='batman') document.documentElement.setAttribute('data-theme','batman'); })();</script>
+</head>
+<body class="bg-glow bg-glow-tracker">
+
+  <nav>
+    <a href="index.html" class="nav-logo">devspace</a>
+    <div class="nav-right">
+      <span class="nav-indicator">Exam Tracker</span>
+      <button class="theme-toggle-btn" id="themeToggleBtn">🦇 Batman</button>
+    </div>
+  </nav>
+
+  <div class="page-wrap wide">
+    <div class="page-header">
+      <h1 class="page-title">Exam &amp; Assignment Tracker</h1>
+      <p class="page-sub">Your academic life, beautifully organised 🌸</p>
+    </div>
+
+    <div class="tracker-layout">
+
+      <!-- LEFT: Calendar + Add Form -->
+      <div>
+        <div class="calendar-card">
+          <div class="cal-header">
+            <div class="cal-month" id="calMonth"></div>
+            <div class="cal-nav">
+              <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+              <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div class="add-event-card">
+          <div class="add-event-title">Add an Event ✨</div>
+          <div class="form-row">
+            <input class="form-input" id="evTitle"   placeholder="Title (e.g. Math Final Exam)"/>
+            <input class="form-input" id="evSubject" placeholder="Subject"/>
+            <select class="form-select" id="evType">
+              <option value="exam">📚 Exam</option>
+              <option value="assignment">📝 Assignment</option>
+              <option value="quiz">📋 Quiz</option>
+              <option value="project">🎨 Project</option>
+            </select>
+            <input class="form-input" id="evDate" type="date"/>
+            <div class="priority-row-sm">
+              <span style="font-size:0.75rem;color:var(--text-soft);margin-right:4px;">Priority:</span>
+              <button class="prio-sm high" id="ep-high" onclick="selectEPrio('high')">🔥 High</button>
+              <button class="prio-sm mid selected" id="ep-mid" onclick="selectEPrio('mid')">🌸 Mid</button>
+              <button class="prio-sm low" id="ep-low" onclick="selectEPrio('low')">🌿 Low</button>
+            </div>
+            <button class="submit-btn" onclick="addEvent()">Add to Calendar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Events List -->
+      <div>
+        <div class="events-filter">
+          <button class="filter-btn active" id="f-all"        onclick="setFilter('all')">All</button>
+          <button class="filter-btn"         id="f-exam"       onclick="setFilter('exam')">📚 Exams</button>
+          <button class="filter-btn"         id="f-assignment" onclick="setFilter('assignment')">📝 Assignments</button>
+          <button class="filter-btn"         id="f-quiz"       onclick="setFilter('quiz')">📋 Quizzes</button>
+          <button class="filter-btn"         id="f-project"    onclick="setFilter('project')">🎨 Projects</button>
+        </div>
+        <div id="eventsList"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
