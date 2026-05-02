@@ -1,11 +1,5 @@
 'use strict';
-process.env.DB_HOST     = 'localhost';
-process.env.DB_PORT     = '5432';
-process.env.DB_NAME     = 'devspace';
-process.env.DB_USER     = 'postgres';
-process.env.DB_PASSWORD = 'Dev190906';
-process.env.JWT_SECRET  = 'devspace_super_secret_19';
-process.env.PORT        = '3000';
+require('dotenv').config();
 
 const express      = require('express');
 const { Pool }     = require('pg');
